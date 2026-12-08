@@ -65,21 +65,61 @@ describe('ConversationsContext reducer', () => {
     expect(nextState.selectedConversationData?.unread_count).toBe(0);
   });
 
-  it('honors localStorage read state when setting conversations', () => {
-    localStorage.setItem(
-      'crm-chat-state',
-      JSON.stringify({ readConversations: { 'conversation-1': true } }),
+  it.each(['SET_CONVERSATIONS', 'APPEND_CONVERSATIONS'] as const)(
+    '%s ignores a stale localStorage read marker (messages received while the CRM was closed)',
+    type => {
+      localStorage.setItem(
+        'crm-chat-state',
+        JSON.stringify({ readConversations: { 'conversation-1': true } }),
+      );
+
+      const nextState = conversationsReducer(initialState, {
+        type,
+        payload: {
+          conversations: [makeConversation({ unread_count: 4 })],
+          pagination: { page: 1, page_size: 20, total: 1, total_pages: 1 },
+        },
+      });
+
+      expect(nextState.conversations[0].unread_count).toBe(4);
+      expect(nextState.unreadCounts['conversation-1']).toBe(4);
+    },
+  );
+
+  it('drops a stale local count when the server says it was read elsewhere', () => {
+    const nextState = conversationsReducer(
+      { ...initialState, unreadCounts: { 'conversation-1': 2 } },
+      {
+        type: 'SET_CONVERSATIONS',
+        payload: {
+          conversations: [makeConversation({ unread_count: 0 })],
+          pagination: { page: 1, page_size: 20, total: 1, total_pages: 1 },
+        },
+      },
     );
 
-    const nextState = conversationsReducer(initialState, {
-      type: 'SET_CONVERSATIONS',
-      payload: {
-        conversations: [makeConversation({ unread_count: 4 })],
-        pagination: { page: 1, page_size: 20, total: 1, total_pages: 1 },
+    expect(nextState.conversations[0].unread_count).toBe(0);
+    expect(nextState.unreadCounts['conversation-1']).toBe(0);
+  });
+
+  it('keeps the open conversation read while its mark-as-read request is in flight', () => {
+    const nextState = conversationsReducer(
+      {
+        ...initialState,
+        selectedConversationId: 'conv-uuid-42',
+        unreadCounts: { 'conv-uuid-42': 0 },
       },
-    });
+      {
+        type: 'SET_CONVERSATIONS',
+        payload: {
+          conversations: [makeConversation({ id: 42, uuid: 'conv-uuid-42', unread_count: 3 })],
+          pagination: { page: 1, page_size: 20, total: 1, total_pages: 1 },
+        },
+      },
+    );
 
     expect(nextState.conversations[0].unread_count).toBe(0);
+    expect(nextState.unreadCounts['42']).toBe(0);
   });
 
   describe('UPDATE_CONVERSATION id/uuid matching (EVO-1145)', () => {
@@ -343,31 +383,6 @@ describe('ConversationsContext reducer', () => {
       });
 
       expect(nextState.conversations[0].unread_count).toBe(7);
-    });
-
-    it('clears the localStorage read marker when count rises above zero (mark-as-unread, F5 stability)', () => {
-      // Repro: user reads conv → reducer stamps localStorage. User marks the
-      // same conv unread → without clearing the marker, `SET_CONVERSATIONS`
-      // after F5 forces unread back to 0 because `wasMarkedAsRead` stays true.
-      localStorage.setItem(
-        'crm-chat-state',
-        JSON.stringify({ readConversations: { '42': true } }),
-      );
-
-      const state = {
-        ...initialState,
-        conversations: [
-          makeConversation({ id: 42, uuid: 'conv-uuid-42', unread_count: 0 }),
-        ],
-      };
-
-      conversationsReducer(state, {
-        type: 'UPDATE_UNREAD_COUNT',
-        payload: { conversationId: '42', count: 1 },
-      });
-
-      const saved = JSON.parse(localStorage.getItem('crm-chat-state') || '{}');
-      expect(saved.readConversations?.['42']).toBeUndefined();
     });
   });
 

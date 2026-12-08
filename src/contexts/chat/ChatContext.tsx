@@ -228,43 +228,10 @@ function useChatIntegration() {
 
           // Se a conversa está aberta e é mensagem recebida, marcar como lida automaticamente
           if (isConversationOpen && isIncomingMessage) {
-            // Marcar como lida no localStorage
-            try {
-              const saved = localStorage.getItem('crm-chat-state');
-              const currentState = saved ? JSON.parse(saved) : {};
-              const readConversations = currentState.readConversations || {};
-              readConversations[targetConversationId] = true; // Marcar como lida
-              localStorage.setItem(
-                'crm-chat-state',
-                JSON.stringify({
-                  ...currentState,
-                  readConversations,
-                }),
-              );
-            } catch (error) {
-              console.warn('Failed to update read conversation in localStorage:', error);
-            }
-
             conversations.markAsRead(targetConversationId, { silent: true }).catch(() => {
               conversations.updateUnreadCount(targetConversationId, 0);
             });
           } else if (!isConversationOpen && isIncomingMessage) {
-            try {
-              const saved = localStorage.getItem('crm-chat-state');
-              const currentState = saved ? JSON.parse(saved) : {};
-              const readConversations = currentState.readConversations || {};
-              delete readConversations[targetConversationId]; // Remover marcação de lida
-              localStorage.setItem(
-                'crm-chat-state',
-                JSON.stringify({
-                  ...currentState,
-                  readConversations,
-                }),
-              );
-            } catch (error) {
-              console.warn('Failed to remove read mark from localStorage:', error);
-            }
-
             // Incrementar contador de não lidas
             conversations.incrementUnreadCount(targetConversationId);
           }

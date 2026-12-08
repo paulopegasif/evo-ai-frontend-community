@@ -276,23 +276,6 @@ export function ConversationsProvider({ children }: { children: React.ReactNode 
               payload: { ...conversationInList, unread_count: 0 },
             });
           }
-
-          // Salvar no localStorage que esta conversa foi marcada como lida
-          try {
-            const saved = localStorage.getItem('crm-chat-state');
-            const currentState = saved ? JSON.parse(saved) : {};
-            const readConversations = currentState.readConversations || {};
-            readConversations[canonicalConversationId] = true;
-            localStorage.setItem(
-              'crm-chat-state',
-              JSON.stringify({
-                ...currentState,
-                readConversations,
-              }),
-            );
-          } catch (error) {
-            console.warn('Failed to save read conversation to localStorage:', error);
-          }
         } catch (error) {
           console.error('❌ Erro ao marcar conversa como lida:', error);
           // Não bloquear a seleção da conversa por erro de persistência

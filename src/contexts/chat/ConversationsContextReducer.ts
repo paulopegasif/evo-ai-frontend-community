@@ -4,32 +4,32 @@ import { PaginationMeta } from '@/types/core';
 import { DEFAULT_PAGE_SIZE } from '@/constants/pagination';
 import { matchesConversationId } from '@/utils/chat/conversationMatcher';
 
-// Helper para verificar se uma conversa foi marcada como lida no localStorage
-const getReadConversationsFromStorage = (): Record<string, boolean> => {
-  try {
-    const saved = localStorage.getItem('crm-chat-state');
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      return parsed.readConversations || {};
-    }
-  } catch (error) {
-    console.warn('Failed to load read conversations from localStorage:', error);
-  }
-  return {};
-};
+// The server owns the unread count. The only exception is the conversation that
+// is open right now: its "mark as read" request may still be in flight while the
+// list loads. Never persist read state in the browser — a stale marker hides
+// messages that arrived while the CRM was closed.
+const syncUnreadCounts = (
+  conversations: Conversation[],
+  state: ConversationsState,
+): { conversations: Conversation[]; unreadCounts: Record<string, number> } => {
+  const urlMatch =
+    typeof window !== 'undefined'
+      ? window.location.pathname.match(/\/conversations\/([^/]+)/)
+      : null;
+  const openIds = [state.selectedConversationId, urlMatch?.[1]].filter(Boolean).map(String);
 
-// Helper para salvar conversas lidas no localStorage
-const saveReadConversationsToStorage = (readConversations: Record<string, boolean>) => {
-  try {
-    const saved = localStorage.getItem('crm-chat-state');
-    const currentState = saved ? JSON.parse(saved) : {};
-    localStorage.setItem('crm-chat-state', JSON.stringify({
-      ...currentState,
-      readConversations,
-    }));
-  } catch (error) {
-    console.warn('Failed to save read conversations to localStorage:', error);
-  }
+  const unreadCounts: Record<string, number> = {};
+  const synced = conversations.map(conv => {
+    const openId = openIds.find(id => matchesConversationId(conv, id));
+    const openAndRead =
+      openId !== undefined &&
+      (state.unreadCounts[String(conv.id)] === 0 || state.unreadCounts[openId] === 0);
+    const unread_count = openAndRead ? 0 : (conv.unread_count ?? 0);
+    unreadCounts[String(conv.id)] = unread_count;
+    return { ...conv, unread_count };
+  });
+
+  return { conversations: synced, unreadCounts };
 };
 
 export function conversationsReducer(
@@ -38,62 +38,17 @@ export function conversationsReducer(
 ): ConversationsState {
   switch (action.type) {
     case 'SET_CONVERSATIONS': {
-      // 🔧 INICIALIZAR contadores locais apenas se não existem
-      const initialUnreadCounts: Record<string, number> = {};
-
-      // Carregar conversas marcadas como lidas do localStorage
-      const readConversations = getReadConversationsFromStorage();
-
-      // Verificar se há uma conversa selecionada na URL (para casos de primeira carga)
-      const urlPath = typeof window !== 'undefined' ? window.location.pathname : '';
-      const urlMatch = urlPath.match(/\/conversations\/([^/]+)/);
-      const urlConversationId = urlMatch ? urlMatch[1] : null;
-
-      // Processar conversas preservando unread_count do estado local quando aplicável
-      const processedConversations = action.payload.conversations.map(conv => {
-        const convId = String(conv.id);
-        const localUnreadCount = state.unreadCounts[convId];
-        const isSelected = state.selectedConversationId === convId;
-        const isInUrl = urlConversationId === convId;
-        const wasMarkedAsRead = readConversations[convId] === true;
-
-        // Se a conversa foi marcada como lida (no localStorage OU está selecionada/na URL com unreadCount = 0), preservar isso
-        // Caso contrário, usar o valor local se existir, senão usar o valor do backend
-        let syncedUnreadCount: number;
-        if (wasMarkedAsRead || ((isSelected || isInUrl) && localUnreadCount === 0)) {
-          // Se foi marcada como lida (localStorage ou estado local), preservar isso
-          syncedUnreadCount = 0;
-        } else if (localUnreadCount !== undefined) {
-          // Se existe valor local, usar ele
-          syncedUnreadCount = localUnreadCount;
-        } else {
-          // Caso contrário, usar o valor do backend
-          syncedUnreadCount = conv.unread_count ?? 0;
-        }
-
-        // Inicializar contador local apenas se não existe e o valor do backend é > 0
-        // Mas não inicializar se foi marcada como lida ou está na URL
-        if (!(convId in state.unreadCounts) && conv.unread_count && conv.unread_count > 0 && !wasMarkedAsRead && !isInUrl) {
-          initialUnreadCounts[convId] = conv.unread_count;
-        }
-
-        // Retornar conversa com unread_count sincronizado
-        return {
-          ...conv,
-          unread_count: syncedUnreadCount,
-        };
-      });
+      const synced = syncUnreadCounts(action.payload.conversations, state);
 
       return {
         ...state,
-        conversations: processedConversations,
+        conversations: synced.conversations,
         conversationsPagination: action.payload.pagination,
         conversationsLoading: false,
         conversationsError: null,
-        // Manter contadores existentes e adicionar novos
         unreadCounts: {
           ...state.unreadCounts,
-          ...initialUnreadCounts,
+          ...synced.unreadCounts,
         },
       };
     }
@@ -105,37 +60,13 @@ export function conversationsReducer(
           .map(conv => [String(conv.id), conv]),
       );
 
-      const readConversations = getReadConversationsFromStorage();
-      const initialUnreadCounts: Record<string, number> = {};
-
-      const incomingConversations = action.payload.conversations
-        .filter(conv => conv !== null && conv !== undefined && conv.id)
-        .map(conv => {
-          const convId = String(conv.id);
-          const localUnreadCount = state.unreadCounts[convId];
-          const wasMarkedAsRead = readConversations[convId] === true;
-          const existingConversation = existingById.get(convId);
-          const backendUnreadCount =
-            conv.unread_count ?? existingConversation?.unread_count ?? 0;
-
-          const syncedUnreadCount = wasMarkedAsRead
-            ? 0
-            : (localUnreadCount ?? backendUnreadCount);
-
-          if (
-            !(convId in state.unreadCounts) &&
-            backendUnreadCount > 0 &&
-            !wasMarkedAsRead
-          ) {
-            initialUnreadCounts[convId] = backendUnreadCount;
-          }
-
-          return {
-            ...(existingConversation || {}),
-            ...conv,
-            unread_count: syncedUnreadCount,
-          } as Conversation;
-        });
+      const synced = syncUnreadCounts(
+        action.payload.conversations
+          .filter(conv => conv !== null && conv !== undefined && conv.id)
+          .map(conv => ({ ...(existingById.get(String(conv.id)) || {}), ...conv }) as Conversation),
+        state,
+      );
+      const incomingConversations = synced.conversations;
 
       incomingConversations.forEach(conv => {
         existingById.set(String(conv.id), conv);
@@ -174,7 +105,7 @@ export function conversationsReducer(
         conversationsError: null,
         unreadCounts: {
           ...state.unreadCounts,
-          ...initialUnreadCounts,
+          ...synced.unreadCounts,
         },
       };
     }
@@ -442,19 +373,6 @@ export function conversationsReducer(
       const { conversationId, count } = action.payload;
       const conversationIdStr = String(conversationId);
 
-      // Sync the persisted "read" marker so `SET_CONVERSATIONS` on the next
-      // page load honors the most recent intent. Without the `else` branch a
-      // mark-as-unread leaves a stale `readConversations[id] = true` behind
-      // and F5 silently zeroes the badge again.
-      const readConversations = getReadConversationsFromStorage();
-      if (count === 0) {
-        readConversations[conversationIdStr] = true;
-        saveReadConversationsToStorage(readConversations);
-      } else if (readConversations[conversationIdStr]) {
-        delete readConversations[conversationIdStr];
-        saveReadConversationsToStorage(readConversations);
-      }
-
       return {
         ...state,
         unreadCounts: {
@@ -487,20 +405,6 @@ export function conversationsReducer(
       const { conversationId } = action.payload;
       const conversationIdStr = String(conversationId);
       const newCount = (state.unreadCounts[conversationIdStr] || 0) + 1;
-
-      // Remover marcação de "lida" do localStorage quando incrementamos (nova mensagem chegou)
-      try {
-        const saved = localStorage.getItem('crm-chat-state');
-        const currentState = saved ? JSON.parse(saved) : {};
-        const readConversations = currentState.readConversations || {};
-        delete readConversations[conversationIdStr]; // Remover marcação de lida
-        localStorage.setItem('crm-chat-state', JSON.stringify({
-          ...currentState,
-          readConversations,
-        }));
-      } catch (error) {
-        console.warn('Failed to remove read mark from localStorage:', error);
-      }
 
       return {
         ...state,
