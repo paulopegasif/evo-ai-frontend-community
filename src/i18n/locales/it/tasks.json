@@ -1,0 +1,444 @@
+{
+  "menu": {
+    "group": "Tasks",
+    "my": "My tasks"
+  },
+  "gate": {
+    "title": "Task management is disabled",
+    "description": "Ask an administrator to enable task management on this installation."
+  },
+  "common": {
+    "search": "Search…",
+    "none": "None",
+    "noResults": "No results",
+    "saveError": "Could not save",
+    "loadError": "Could not load",
+    "remove": "Remove",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saved": "Saved",
+    "create": "Create",
+    "delete": "Delete",
+    "edit": "Edit",
+    "loading": "Loading…",
+    "empty": "Empty"
+  },
+  "confirm": {
+    "closeWithSubtasks": "This task has {{count}} open subtask(s). Complete them all?",
+    "discardFields": "Field values that do not exist in the target space will be discarded. Continue?",
+    "completeBlocked": "This task is still blocked by an open task. Complete anyway?",
+    "deleteWithSubtasks": "Delete the task and its {{count}} subtask(s)?",
+    "moveSpace": "Move to another space? The task gets a new ID and that space's default status."
+  },
+  "conflict": {
+    "title": "Edit conflict",
+    "description": "This task was changed by someone else. Reload to see the current version.",
+    "reload": "Reload"
+  },
+  "props": {
+    "status": "Status",
+    "statusGroup": "Status group",
+    "assignees": "Assignees",
+    "requester": "Requester",
+    "createdBy": "Created by",
+    "priority": "Priority",
+    "dueDate": "Due date",
+    "startDate": "Start date",
+    "completedAt": "Completed at",
+    "title": "Title",
+    "project": "Project",
+    "estimateHours": "Estimate (h)",
+    "id": "ID",
+    "space": "Space",
+    "taskType": "Type",
+    "followers": "Followers"
+  },
+  "categories": {
+    "todo": "To do",
+    "in_progress": "In progress",
+    "done": "Done",
+    "cancelled": "Cancelled"
+  },
+  "filters": {
+    "me": "Me",
+    "pick": "Pick…",
+    "search": "Search tasks…",
+    "filter": "Filter",
+    "empty": "No filters",
+    "add": "Add filter",
+    "includeSubtasks": "Include subtasks",
+    "sort": "Sort",
+    "asc": "Ascending",
+    "desc": "Descending",
+    "addSort": "Add sort",
+    "groupBy": "Group by"
+  },
+  "ops": {
+    "in": "is",
+    "not_in": "is not",
+    "all": "includes all",
+    "empty": "is empty",
+    "not_empty": "is not empty",
+    "overdue": "overdue",
+    "today": "today",
+    "this_week": "this week",
+    "next_days": "next N days",
+    "before": "before",
+    "after": "after",
+    "on": "on",
+    "between": "between",
+    "eq": "equals",
+    "gt": "greater than",
+    "lt": "less than",
+    "contains": "contains"
+  },
+  "sortFields": {
+    "position": "Manual order",
+    "due_date": "Due date",
+    "start_date": "Start date",
+    "priority": "Priority",
+    "status": "Status",
+    "title": "Title",
+    "number": "Number",
+    "created_at": "Created",
+    "updated_at": "Updated",
+    "completed_at": "Completed"
+  },
+  "task": {
+    "blocked": "Blocked",
+    "overdue": "Overdue",
+    "subtasks": "Subtasks",
+    "new": "New task",
+    "promote": "Promote to root task",
+    "addSubtask": "Add subtask",
+    "notFound": "Task not found",
+    "confirmDelete": "Delete this task?",
+    "follow": "Follow",
+    "unfollow": "Unfollow",
+    "openFull": "Open full page",
+    "complete": "Complete",
+    "dueAfterParent": "This subtask is due after its parent task.",
+    "body": "Description",
+    "bodyPlaceholder": "Write a description, use @ to mention…"
+  },
+  "bulk": {
+    "partial": "{{ok}} updated, {{failed}} failed",
+    "done": "{{count}} task(s) updated",
+    "selected": "{{count}} selected"
+  },
+  "table": {
+    "columns": "Columns",
+    "quickCreate": "New task… (Enter to create)"
+  },
+  "board": {
+    "none": "No value"
+  },
+  "calendar": {
+    "prev": "Previous",
+    "next": "Next",
+    "today": "Today",
+    "month": "Month",
+    "week": "Week",
+    "noDate": "No date"
+  },
+  "timeline": {
+    "day": "Day",
+    "week": "Week",
+    "month": "Month",
+    "undated": "Undated"
+  },
+  "viewTypes": {
+    "table": "Table",
+    "board": "Board",
+    "calendar": "Calendar",
+    "timeline": "Timeline"
+  },
+  "views": {
+    "saved": "View saved",
+    "confirmDelete": "Delete view \"{{name}}\"?",
+    "personal": "personal",
+    "update": "Save view",
+    "saveAs": "Save as new view",
+    "count": "{{count}} task(s)",
+    "name": "View name",
+    "shared": "Share with everyone in the space"
+  },
+  "editor": {
+    "bold": "Bold",
+    "italic": "Italic",
+    "strike": "Strikethrough",
+    "code": "Code",
+    "heading": "Heading",
+    "paragraph": "Paragraph",
+    "bulletList": "Bullet list",
+    "orderedList": "Numbered list",
+    "checklist": "Checklist",
+    "quote": "Quote",
+    "codeBlock": "Code block",
+    "divider": "Divider",
+    "link": "Link",
+    "linkPrompt": "Link address (http, https or mailto)",
+    "mention": "Mention"
+  },
+  "recurrence": {
+    "title": "Recurrence",
+    "none": "Does not repeat",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "monthly": "Monthly",
+    "every": "every",
+    "unit": {
+      "daily": "day(s)",
+      "weekly": "week(s)",
+      "monthly": "month(s)"
+    },
+    "onDay": "on day",
+    "onNth": "on the",
+    "until": "Ends on",
+    "pos": {
+      "1": "1st",
+      "2": "2nd",
+      "3": "3rd",
+      "4": "4th",
+      "-1": "last"
+    }
+  },
+  "weekdays": {
+    "0": "Sun",
+    "1": "Mon",
+    "2": "Tue",
+    "3": "Wed",
+    "4": "Thu",
+    "5": "Fri",
+    "6": "Sat"
+  },
+  "deps": {
+    "search": "Search task by ID or title…",
+    "blockedBy": "Blocked by",
+    "blocking": "Blocking"
+  },
+  "links": {
+    "title": "Links",
+    "card": "Pipeline card",
+    "searchContact": "Search contact…",
+    "enterId": "Record ID",
+    "types": {
+      "Contact": "Contact",
+      "Conversation": "Conversation"
+    }
+  },
+  "attachments": {
+    "tooBig": "{{name}} exceeds the 40 MB limit",
+    "attach": "Attach",
+    "title": "Attachments"
+  },
+  "comments": {
+    "placeholder": "Write a comment… (@ to mention)",
+    "send": "Comment",
+    "confirmDelete": "Delete this comment?",
+    "reply": "Reply",
+    "edited": "edited",
+    "removed": "comment removed",
+    "title": "Comments and history"
+  },
+  "activity": {
+    "changed": "changed {{field}} from {{from}} to {{to}}",
+    "assigneesAdded": "added {{names}} as assignee",
+    "assigneesRemoved": "removed {{names}} from assignees",
+    "system": "System",
+    "fields": {
+      "title": "the title",
+      "status_id": "the status",
+      "priority_id": "the priority",
+      "project_id": "the project",
+      "space_id": "the space",
+      "due_date": "the due date",
+      "start_date": "the start date",
+      "estimate_hours": "the estimate",
+      "requester_id": "the requester",
+      "parent_task_id": "the parent task",
+      "custom_fields": "the fields",
+      "recurrence": "the recurrence",
+      "pipeline_item_id": "the card"
+    },
+    "actions": {
+      "created": "created the task",
+      "attachment_added": "attached files",
+      "attachment_removed": "removed attachment {{file}}",
+      "dependency_added": "marked as blocked by {{blocker}}",
+      "dependency_removed": "removed a blocker",
+      "link_added": "linked {{label}}",
+      "link_removed": "removed a link",
+      "moved_space": "moved to space {{to}}",
+      "field_removed": "had field {{field}} removed",
+      "field_option_removed": "had an option of field {{field}} removed"
+    }
+  },
+  "quick": {
+    "created": "Task {{ref}} created",
+    "open": "Open",
+    "titlePlaceholder": "Task title"
+  },
+  "search": {
+    "placeholder": "Search tasks by ID (TECH-42), title or text…"
+  },
+  "templates": {
+    "template": "Template",
+    "blank": "blank",
+    "newTask": "New task template",
+    "newProject": "New project template",
+    "kind": {
+      "task": "task",
+      "project": "project"
+    },
+    "confirmDelete": "Delete this template?",
+    "empty": "No templates",
+    "taskTitle": "Suggested title",
+    "startIn": "start +days",
+    "dueIn": "due +days",
+    "name": "Template name",
+    "isDefault": "Space default",
+    "description": "Template description",
+    "projectName": "Suggested project name",
+    "duration": "Duration (days)",
+    "relativeHint": "Task dates are relative to the project start.",
+    "addTask": "Add task"
+  },
+  "health": {
+    "on_track": "On track",
+    "at_risk": "At risk",
+    "late": "Late",
+    "done": "Done",
+    "cancelled": "Cancelled"
+  },
+  "space": {
+    "notFound": "Space not found",
+    "joined": "You joined the space",
+    "join": "Join",
+    "tabs": {
+      "tasks": "Tasks",
+      "projects": "Projects"
+    },
+    "new": "New space",
+    "icon": "Icon",
+    "name": "Space name",
+    "prefixHint": "ID prefix (2 to 6 letters, e.g. TECH)",
+    "private": "Private (members only)",
+    "openSpaces": "Open spaces you can join"
+  },
+  "projects": {
+    "new": "New project",
+    "name": "Name",
+    "empty": "No projects",
+    "owner": "Owner",
+    "progress": "Progress",
+    "health": "Health",
+    "overdue": "Overdue",
+    "daysLeft": "Days left",
+    "confirmDelete": "Archive this project? (Without tasks it is deleted.)",
+    "archive": "Archive",
+    "stats": "{{done}} of {{total}} done",
+    "overdueCount": "{{count}} overdue",
+    "daysUntil": "{{count}} day(s) until due",
+    "briefing": "Brief",
+    "briefingPlaceholder": "Project goal, scope and references…",
+    "members": "Members",
+    "listView": "Elenco"
+  },
+  "dashboard": {
+    "title": "Team dashboard",
+    "totals": {
+      "open": "open",
+      "overdue": "overdue",
+      "done_7d": "done in 7 days",
+      "done_30d": "done in 30 days"
+    },
+    "workload": "Workload per person",
+    "unassigned": "Unassigned",
+    "open": "open",
+    "overdue": "overdue",
+    "byStatus": "By status",
+    "byPriority": "Open by priority",
+    "atRisk": "Projects at risk or late",
+    "noRisk": "No projects at risk"
+  },
+  "my": {
+    "title": "My tasks",
+    "empty": "Nothing here",
+    "tabs": {
+      "assigned": "Assigned to me",
+      "created": "Created by me",
+      "following": "Following",
+      "done": "Recently completed"
+    },
+    "groups": {
+      "overdue": "Overdue",
+      "today": "Today",
+      "next_7_days": "Next 7 days",
+      "later": "Later",
+      "no_date": "No date",
+      "done": "Completed"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "confirmArchive": "Archive this space? (Without tasks it is deleted.)",
+    "color": "Color",
+    "description": "Space description",
+    "archive": "Archive space",
+    "addMember": "Add member",
+    "confirmRemoveMember": "Remove this member?",
+    "membersHint": "In an open space every account user has member rights; guests only see tasks they take part in.",
+    "moveToPrompt": "{{count}} task(s) use this status. Type the number of the target status:\n{{options}}",
+    "default": "default",
+    "newStatus": "New status",
+    "addStatus": "Add status",
+    "statusHint": "Drag to reorder. At least one \"to do\" and one \"done\" status are required.",
+    "priorityMovePrompt": "Number of the target priority for the tasks (empty = no priority):\n{{options}}",
+    "weight": "weight",
+    "newPriority": "New priority",
+    "addPriority": "Add priority",
+    "confirmRemoveOption": "Remove the option? It is removed from tasks using it.",
+    "addOption": "New option + Enter",
+    "confirmDeleteField": "{{count}} record(s) have a value in this field. Delete the field and the values?",
+    "fieldTarget": {
+      "task": "Task fields",
+      "project": "Project fields"
+    },
+    "newField": "New field",
+    "addField": "Add field",
+    "adminOnly": "Only space admins can change the settings.",
+    "tabs": {
+      "general": "General",
+      "members": "Members",
+      "statuses": "Task statuses",
+      "projectStatuses": "Project statuses",
+      "priorities": "Priorities",
+      "fields": "Fields",
+      "templates": "Templates"
+    }
+  },
+  "roles": {
+    "admin": "Admin",
+    "member": "Member",
+    "guest": "Guest"
+  },
+  "fieldTypes": {
+    "text": "Text",
+    "number": "Number",
+    "date": "Date",
+    "select": "Select",
+    "multi_select": "Multi-select",
+    "person": "Person",
+    "url": "URL",
+    "checkbox": "Checkbox"
+  },
+  "taskTypes": {
+    "call": "Call",
+    "email": "Email",
+    "meeting": "Meeting",
+    "follow_up": "Follow-up",
+    "note": "Note",
+    "other": "Other"
+  }
+}

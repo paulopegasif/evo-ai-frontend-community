@@ -808,7 +808,8 @@
       "reopenTitle": "Rouvrir la tâche",
       "complete": "Terminer",
       "reopen": "Rouvrir"
-    }
+    },
+    "openInSpace": "ouvrir dans l'espace"
   },
   "dialog": {
     "deletePipeline": {

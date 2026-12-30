@@ -50,6 +50,24 @@ import Automation from '../pages/Customer/Automation';
 import AutomationForm from '../pages/Customer/Automation/AutomationForm';
 // import AutomationFlowEditor from '../pages/Customer/Automation/AutomationFlowEditor';
 import Pipelines from '@/pages/Customer/Pipelines/Pipelines';
+const TasksMyPage = React.lazy(() => import('@/pages/Customer/Tasks/MyTasksPages').then(m => ({ default: m.MyTasksPage })));
+const TasksSpacePage = React.lazy(() => import('@/pages/Customer/Tasks/SpacePages').then(m => ({ default: m.GatedSpacePage })));
+const TasksProjectPage = React.lazy(() => import('@/pages/Customer/Tasks/SpacePages').then(m => ({ default: m.GatedProjectPage })));
+const TasksDashboardPage = React.lazy(() => import('@/pages/Customer/Tasks/MyTasksPages').then(m => ({ default: m.SpaceDashboardPage })));
+const TasksSettingsPage = React.lazy(() => import('@/pages/Customer/Tasks/SpaceSettingsPage'));
+const TasksTaskPage = React.lazy(() => import('@/pages/Customer/Tasks/MyTasksPages').then(m => ({ default: m.TaskPage })));
+
+const tasksRoute = (Page: React.ComponentType) => (
+  <PrivateRoute>
+    <CustomerRoute>
+      <MainLayout>
+        <Suspense fallback={<div className="flex items-center justify-center h-full">Carregando...</div>}>
+          <Page />
+        </Suspense>
+      </MainLayout>
+    </CustomerRoute>
+  </PrivateRoute>
+);
 import PipelineKanban from '@/pages/Customer/Pipelines/PipelineKanban';
 import PipelineFormPage from '@/pages/Customer/Pipelines/PipelineFormPage';
 import { AccountSettings } from '@/pages/Customer/Settings/Account';
@@ -462,6 +480,14 @@ const AppRouter = () => {
               </PrivateRoute>
             }
           />
+
+          {/* Gestão de tarefas e projetos (flag TASKS_ENABLED; as páginas checam tasksEnabled) */}
+          <Route path="/tasks" element={tasksRoute(TasksMyPage)} />
+          <Route path="/tasks/spaces/:spaceId" element={tasksRoute(TasksSpacePage)} />
+          <Route path="/tasks/spaces/:spaceId/projects/:projectId" element={tasksRoute(TasksProjectPage)} />
+          <Route path="/tasks/spaces/:spaceId/dashboard" element={tasksRoute(TasksDashboardPage)} />
+          <Route path="/tasks/spaces/:spaceId/settings" element={tasksRoute(TasksSettingsPage)} />
+          <Route path="/tasks/t/:taskRef" element={tasksRoute(TasksTaskPage)} />
 
           <Route
             path="/pipelines"

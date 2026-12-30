@@ -56,6 +56,7 @@ import ptBRAdminSettings from './locales/pt-BR/adminSettings.json';
 import ptBRRoles from './locales/pt-BR/roles.json';
 import ptBRTutorials from './locales/pt-BR/tutorials.json';
 import ptBRDailyPanel from './locales/pt-BR/dailyPanel.json';
+import ptBRTasks from './locales/pt-BR/tasks.json';
 import ptAuth from './locales/pt/auth.json';
 import ptChangePassword from './locales/pt/changePassword.json';
 import ptMcpServers from './locales/pt/mcpServers.json';
@@ -110,6 +111,7 @@ import ptAdminSettings from './locales/pt/adminSettings.json';
 import ptRoles from './locales/pt/roles.json';
 import ptTutorials from './locales/pt/tutorials.json';
 import ptDailyPanel from './locales/pt/dailyPanel.json';
+import ptTasks from './locales/pt/tasks.json';
 import enAuth from './locales/en/auth.json';
 import enChangePassword from './locales/en/changePassword.json';
 import enMcpServers from './locales/en/mcpServers.json';
@@ -164,6 +166,7 @@ import enAdminSettings from './locales/en/adminSettings.json';
 import enRoles from './locales/en/roles.json';
 import enTutorials from './locales/en/tutorials.json';
 import enDailyPanel from './locales/en/dailyPanel.json';
+import enTasks from './locales/en/tasks.json';
 import esAuth from './locales/es/auth.json';
 import esChangePassword from './locales/es/changePassword.json';
 import esMcpServers from './locales/es/mcpServers.json';
@@ -218,6 +221,7 @@ import esAdminSettings from './locales/es/adminSettings.json';
 import esRoles from './locales/es/roles.json';
 import esTutorials from './locales/es/tutorials.json';
 import esDailyPanel from './locales/es/dailyPanel.json';
+import esTasks from './locales/es/tasks.json';
 import frAuth from './locales/fr/auth.json';
 import frChangePassword from './locales/fr/changePassword.json';
 import frMcpServers from './locales/fr/mcpServers.json';
@@ -272,6 +276,7 @@ import frAdminSettings from './locales/fr/adminSettings.json';
 import frRoles from './locales/fr/roles.json';
 import frTutorials from './locales/fr/tutorials.json';
 import frDailyPanel from './locales/fr/dailyPanel.json';
+import frTasks from './locales/fr/tasks.json';
 import itAuth from './locales/it/auth.json';
 import itChangePassword from './locales/it/changePassword.json';
 import itMcpServers from './locales/it/mcpServers.json';
@@ -332,6 +337,7 @@ import frTours from './locales/fr/tours.json';
 import itTours from './locales/it/tours.json'
 import itTutorials from './locales/it/tutorials.json';
 import itDailyPanel from './locales/it/dailyPanel.json';
+import itTasks from './locales/it/tasks.json';
 
 // Segments / Journey / Campaigns namespaces
 import ptBRSegments from './locales/pt-BR/segments.json';
@@ -449,6 +455,7 @@ const resources = {
     tours: ptBRTours,
     tutorials: ptBRTutorials,
     dailyPanel: ptBRDailyPanel,
+    tasks: ptBRTasks,
     segments: ptBRSegments,
     journey: ptBRJourney,
     campaigns: ptBRCampaigns,
@@ -510,6 +517,7 @@ const resources = {
     tours: ptTours,
     tutorials: ptTutorials,
     dailyPanel: ptDailyPanel,
+    tasks: ptTasks,
     segments: ptSegments,
     journey: ptJourney,
     campaigns: ptCampaigns,
@@ -571,6 +579,7 @@ const resources = {
     tours: enTours,
     tutorials: enTutorials,
     dailyPanel: enDailyPanel,
+    tasks: enTasks,
     segments: enSegments,
     journey: enJourney,
     campaigns: enCampaigns,
@@ -632,6 +641,7 @@ const resources = {
     tours: esTours,
     tutorials: esTutorials,
     dailyPanel: esDailyPanel,
+    tasks: esTasks,
     segments: esSegments,
     journey: esJourney,
     campaigns: esCampaigns,
@@ -693,6 +703,7 @@ const resources = {
     tours: frTours,
     tutorials: frTutorials,
     dailyPanel: frDailyPanel,
+    tasks: frTasks,
     segments: frSegments,
     journey: frJourney,
     campaigns: frCampaigns,
@@ -754,6 +765,7 @@ const resources = {
     tours: itTours,
     tutorials: itTutorials,
     dailyPanel: itDailyPanel,
+    tasks: itTasks,
     segments: itSegments,
     journey: itJourney,
     campaigns: itCampaigns,

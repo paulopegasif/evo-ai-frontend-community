@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import CardAssigneePicker from './CardAssigneePicker';
 import type { UpdateTaskData, PipelineTask } from '@/types/analytics';
 import type { User } from '@/types/users';
 
@@ -19,6 +20,11 @@ interface EditTaskModalProps {
   onSubmit: (taskId: string, data: UpdateTaskData) => Promise<void>;
   loading?: boolean;
   availableUsers?: User[];
+}
+
+function currentAssigneeIds(task: PipelineTask): string[] {
+  if (task.assignees?.length) return task.assignees.map(a => a.id);
+  return task.assigned_to_id ? [task.assigned_to_id] : [];
 }
 
 export default function EditTaskModal({
@@ -37,7 +43,7 @@ export default function EditTaskModal({
     task_type: 'call',
     priority: 'medium',
     due_date: '',
-    assigned_to_id: '',
+    assignee_ids: [],
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -63,7 +69,7 @@ export default function EditTaskModal({
         task_type: task.task_type,
         priority: task.priority,
         due_date: formattedDueDate,
-        assigned_to_id: task.assigned_to_id || '',
+        assignee_ids: currentAssigneeIds(task),
       });
       setErrors({});
     }
@@ -117,9 +123,11 @@ export default function EditTaskModal({
       submitData.due_date = formData.due_date || undefined;
     }
 
-    // Allow removing assignment by sending empty string
-    if (formData.assigned_to_id !== task.assigned_to_id) {
-      submitData.assigned_to_id = formData.assigned_to_id?.trim() || undefined;
+    // Envia a lista inteira (vazia remove todos) só quando mudou
+    const before = [...currentAssigneeIds(task)].sort().join(',');
+    const after = [...(formData.assignee_ids ?? [])].sort().join(',');
+    if (before !== after) {
+      submitData.assignee_ids = formData.assignee_ids ?? [];
     }
 
     await onSubmit(task.id, submitData);
@@ -238,27 +246,13 @@ export default function EditTaskModal({
           {availableUsers && availableUsers.length > 0 && (
             <div className="flex flex-col gap-2">
               <Label>{t('tasks.form.assignedTo')}</Label>
-              <Select
-                items={[
-                  { value: 'none', label: t('tasks.form.none') || 'Nenhum' },
-                  ...availableUsers.map(user => ({ value: user.id, label: user.name })),
-                ]}
-                value={formData.assigned_to_id || 'none'}
-                onValueChange={value => value != null && updateField('assigned_to_id', value === 'none' ? '' : value)}
+              <CardAssigneePicker
+                users={availableUsers}
+                value={formData.assignee_ids ?? []}
+                onChange={ids => setFormData(prev => ({ ...prev, assignee_ids: ids }))}
+                placeholder={t('tasks.form.assignedToPlaceholder') || t('tasks.form.none')}
                 disabled={loading}
-              >
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder={t('tasks.form.assignedToPlaceholder') || 'Nenhum'} />
-                </SelectTrigger>
-                <SelectPopup>
-                  <SelectItem value="none">{t('tasks.form.none') || 'Nenhum'}</SelectItem>
-                  {availableUsers.map(user => (
-                    <SelectItem key={user.id} value={user.id}>
-                      {user.name}
-                    </SelectItem>
-                  ))}
-                </SelectPopup>
-              </Select>
+              />
             </div>
           )}
 
