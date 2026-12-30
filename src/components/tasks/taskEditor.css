@@ -1,0 +1,19 @@
+/* Editor rico das tarefas (TaskRichEditor). */
+.pm-task-editor { white-space: pre-wrap; word-break: break-word; }
+.pm-task-editor p { margin: 0.25rem 0; }
+.pm-task-editor h1 { font-size: 1.5rem; font-weight: 600; margin: 0.75rem 0 0.25rem; }
+.pm-task-editor h2 { font-size: 1.25rem; font-weight: 600; margin: 0.75rem 0 0.25rem; }
+.pm-task-editor h3 { font-size: 1.1rem; font-weight: 600; margin: 0.5rem 0 0.25rem; }
+.pm-task-editor ul { list-style: disc; padding-inline-start: 1.5rem; }
+.pm-task-editor ol { list-style: decimal; padding-inline-start: 1.5rem; }
+.pm-task-editor ul.pm-task-list { list-style: none; padding-inline-start: 0.25rem; }
+.pm-task-editor li.pm-task-item { display: flex; gap: 0.5rem; align-items: flex-start; }
+.pm-task-editor li.pm-task-item > input { margin-top: 0.45rem; }
+.pm-task-editor li.pm-task-item > div { flex: 1; min-width: 0; }
+.pm-task-editor li.pm-task-item[data-checked='true'] > div { text-decoration: line-through; opacity: 0.6; }
+.pm-task-editor blockquote { border-inline-start: 3px solid var(--border); padding-inline-start: 0.75rem; color: var(--muted-foreground); }
+.pm-task-editor pre { background: var(--muted); border-radius: 0.375rem; padding: 0.5rem 0.75rem; font-family: ui-monospace, monospace; font-size: 0.8rem; }
+.pm-task-editor code { background: var(--muted); border-radius: 0.25rem; padding: 0 0.25rem; font-size: 0.85em; }
+.pm-task-editor a { color: var(--primary); text-decoration: underline; }
+.pm-task-editor hr { border: 0; border-top: 1px solid var(--border); margin: 0.75rem 0; }
+.pm-task-editor .pm-mention { color: var(--primary); background: color-mix(in oklab, var(--primary) 10%, transparent); border-radius: 0.25rem; padding: 0 0.2rem; }

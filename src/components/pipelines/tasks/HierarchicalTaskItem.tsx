@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import { useLanguage } from '@/hooks/useLanguage';
+import { Link } from 'react-router-dom';
+import { ExternalLink } from '@/components/icons';
+import { useGlobalConfig } from '@/contexts/GlobalConfigContext';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -55,6 +58,7 @@ export default function HierarchicalTaskItem({
   allTasks = [],
 }: HierarchicalTaskItemProps) {
   const { t } = useLanguage('pipelines');
+  const { tasksEnabled } = useGlobalConfig();
   const [isExpanded, setIsExpanded] = useState(true);
   // Cascading complete/reopen confirms through ConfirmDialog (was window.confirm).
   const [pendingConfirm, setPendingConfirm] = useState<{ kind: 'complete' | 'reopen'; count: number } | null>(null);
@@ -472,12 +476,29 @@ export default function HierarchicalTaskItem({
                 </div>
               )}
 
-              {/* Assigned To */}
-              {task.assigned_to && (
+              {/* Assigned To (vários responsáveis com a gestão de tarefas ligada) */}
+              {tasksEnabled && task.assignees && task.assignees.length > 0 ? (
                 <div className="flex items-center gap-1 text-muted-foreground">
                   <User className="w-3 h-3" />
-                  <span>{task.assigned_to.name}</span>
+                  <span>{task.assignees.map(a => a.name).join(', ')}</span>
                 </div>
+              ) : (
+                task.assigned_to && (
+                  <div className="flex items-center gap-1 text-muted-foreground">
+                    <User className="w-3 h-3" />
+                    <span>{task.assigned_to.name}</span>
+                  </div>
+                )
+              )}
+
+              {tasksEnabled && (
+                <Link
+                  to={`/tasks/t/${task.reference || task.id}`}
+                  className="flex items-center gap-1 text-primary hover:underline"
+                >
+                  <ExternalLink className="w-3 h-3" />
+                  <span>{task.reference ? `${task.reference} · ` : ''}{t('tasks.openInSpace')}</span>
+                </Link>
               )}
             </div>
           </div>

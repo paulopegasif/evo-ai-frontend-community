@@ -26,6 +26,8 @@ export interface GlobalConfig {
   // public_config a partir da env HUB_ALLOW_EXISTING_CHANNELS.
   hubAllowExistingChannels?: boolean;
   hasTwitterConfig?: boolean;
+  // Gestão de tarefas e projetos: TASKS_ENABLED no public_config.
+  tasksEnabled?: boolean;
   openaiConfigured?: boolean;
   enableAccountSignup?: boolean;
   recaptchaSiteKey?: string;

@@ -866,7 +866,8 @@
       "reopenTitle": "Reopen task",
       "complete": "Complete",
       "reopen": "Reopen"
-    }
+    },
+    "openInSpace": "open in space"
   },
   "dialog": {
     "deletePipeline": {

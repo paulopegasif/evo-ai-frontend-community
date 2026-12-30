@@ -828,7 +828,8 @@
       "reopenTitle": "Reabrir tarea",
       "complete": "Completar",
       "reopen": "Reabrir"
-    }
+    },
+    "openInSpace": "abrir en el espacio"
   },
   "dialog": {
     "deletePipeline": {

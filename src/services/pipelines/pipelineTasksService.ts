@@ -141,8 +141,8 @@ class PipelineTasksService {
 
   // Override default deleteTask to always delete subtasks
   async deleteTask(pipelineId: string, taskId: string): Promise<any> {
-    const response = await this.deleteTaskWithSubtasks(pipelineId, taskId, true);
-    return extractData<any>(response);
+    // deleteTaskWithSubtasks já extrai `data` (null no delete); extrair de novo quebrava.
+    return this.deleteTaskWithSubtasks(pipelineId, taskId, true);
   }
 
   // Build task tree from flat array

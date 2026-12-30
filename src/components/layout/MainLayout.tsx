@@ -16,6 +16,10 @@ import { useMenuState } from '@/hooks/useMenuState';
 import { useDashboardApps } from '@/hooks/useDashboardApps';
 import { injectDashboardAppsIntoMenu } from '@/utils/injectDashboardApps';
 import { WelcomeTourModal } from '@/components/WelcomeTourModal';
+import { useGlobalConfig } from '@/contexts/GlobalConfigContext';
+import { injectTasksMenu } from '@/components/tasks/menu';
+import { useTasksStore } from '@/components/tasks/store';
+import { TasksGlobalLayer } from '@/components/tasks/TaskOverlays';
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -58,8 +62,14 @@ export default function MainLayout({ children }: MainLayoutProps) {
     return getCustomerMenuItems(t);
   }, [t]);
 
+  const { tasksEnabled } = useGlobalConfig();
+  const taskSpaces = useTasksStore(s => s.spaces);
+
   const menuItems = useMemo(() => {
-    const rawMenuItems = getMenuItems();
+    const rawMenuItems = injectTasksMenu(getMenuItems(), tasksEnabled === true, taskSpaces, {
+      group: t('tasks:menu.group'),
+      my: t('tasks:menu.my'),
+    });
     let finalItems = filterMenuItemsByPermissions(rawMenuItems, can, canAny, canAll, user?.role?.key);
 
     if (dashboardApps.length > 0) {
@@ -67,7 +77,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
     }
 
     return finalItems;
-  }, [getMenuItems, can, canAny, canAll, dashboardApps, user?.role?.key]);
+  }, [getMenuItems, can, canAny, canAll, dashboardApps, user?.role?.key, tasksEnabled, taskSpaces, t]);
 
   // Use the custom menu state hook
   const menuState = useMenuState(menuItems, setIsMobileMenuOpen);
@@ -139,6 +149,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
 
       {/* Tour */}
       <WelcomeTourModal />
+      {tasksEnabled === true && <TasksGlobalLayer />}
 
       {/* Logout Dialog */}
       <ConfirmDialog

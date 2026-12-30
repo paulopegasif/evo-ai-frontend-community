@@ -867,7 +867,8 @@
       "reopenTitle": "Reabrir tarefa",
       "complete": "Concluir",
       "reopen": "Reabrir"
-    }
+    },
+    "openInSpace": "abrir no espaço"
   },
   "dialog": {
     "deletePipeline": {

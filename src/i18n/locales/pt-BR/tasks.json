@@ -1,0 +1,444 @@
+{
+  "menu": {
+    "group": "Tarefas",
+    "my": "Minhas tarefas"
+  },
+  "gate": {
+    "title": "Gestão de tarefas desativada",
+    "description": "Peça ao administrador para ligar a gestão de tarefas nesta instalação."
+  },
+  "common": {
+    "search": "Buscar…",
+    "none": "Nenhum",
+    "noResults": "Nada encontrado",
+    "saveError": "Não foi possível salvar",
+    "loadError": "Não foi possível carregar",
+    "remove": "Remover",
+    "cancel": "Cancelar",
+    "save": "Salvar",
+    "saved": "Salvo",
+    "create": "Criar",
+    "delete": "Excluir",
+    "edit": "Editar",
+    "loading": "Carregando…",
+    "empty": "Vazio"
+  },
+  "confirm": {
+    "closeWithSubtasks": "A tarefa tem {{count}} subtarefa(s) aberta(s). Concluir todas junto?",
+    "discardFields": "Os valores de campos que não existem no espaço de destino serão descartados. Continuar?",
+    "completeBlocked": "A tarefa ainda está bloqueada por outra aberta. Concluir mesmo assim?",
+    "deleteWithSubtasks": "Excluir a tarefa e suas {{count}} subtarefa(s)?",
+    "moveSpace": "Mover para outro espaço? A tarefa recebe um novo ID e o status padrão de lá."
+  },
+  "conflict": {
+    "title": "Conflito de edição",
+    "description": "Esta tarefa foi alterada por outra pessoa. Recarregue para ver a versão atual.",
+    "reload": "Recarregar"
+  },
+  "props": {
+    "status": "Situação",
+    "statusGroup": "Grupo de status",
+    "assignees": "Responsáveis",
+    "requester": "Solicitante",
+    "createdBy": "Criada por",
+    "priority": "Prioridade",
+    "dueDate": "Entrega",
+    "startDate": "Início",
+    "completedAt": "Concluída em",
+    "title": "Título",
+    "project": "Projeto",
+    "estimateHours": "Estimativa (h)",
+    "id": "Código",
+    "space": "Espaço",
+    "taskType": "Tipo",
+    "followers": "Seguidores"
+  },
+  "categories": {
+    "todo": "A fazer",
+    "in_progress": "Em andamento",
+    "done": "Concluído",
+    "cancelled": "Cancelado"
+  },
+  "filters": {
+    "me": "Eu",
+    "pick": "Escolher…",
+    "search": "Buscar tarefas…",
+    "filter": "Filtrar",
+    "empty": "Nenhum filtro",
+    "add": "Adicionar filtro",
+    "includeSubtasks": "Incluir subtarefas",
+    "sort": "Ordenar",
+    "asc": "Crescente",
+    "desc": "Decrescente",
+    "addSort": "Adicionar ordenação",
+    "groupBy": "Agrupar por"
+  },
+  "ops": {
+    "in": "é",
+    "not_in": "não é",
+    "all": "inclui todos",
+    "empty": "está vazio",
+    "not_empty": "não está vazio",
+    "overdue": "atrasada",
+    "today": "hoje",
+    "this_week": "esta semana",
+    "next_days": "próximos N dias",
+    "before": "antes de",
+    "after": "depois de",
+    "on": "em",
+    "between": "entre",
+    "eq": "igual a",
+    "gt": "maior que",
+    "lt": "menor que",
+    "contains": "contém"
+  },
+  "sortFields": {
+    "position": "Ordem manual",
+    "due_date": "Entrega",
+    "start_date": "Início",
+    "priority": "Prioridade",
+    "status": "Situação",
+    "title": "Título",
+    "number": "Número",
+    "created_at": "Criação",
+    "updated_at": "Atualização",
+    "completed_at": "Conclusão"
+  },
+  "task": {
+    "blocked": "Bloqueada",
+    "overdue": "Atrasada",
+    "subtasks": "Subtarefas",
+    "new": "Nova tarefa",
+    "promote": "Transformar em tarefa raiz",
+    "addSubtask": "Adicionar subtarefa",
+    "notFound": "Tarefa não encontrada",
+    "confirmDelete": "Excluir esta tarefa?",
+    "follow": "Seguir",
+    "unfollow": "Deixar de seguir",
+    "openFull": "Abrir em página cheia",
+    "complete": "Concluir",
+    "dueAfterParent": "A entrega desta subtarefa é depois da entrega da tarefa-mãe.",
+    "body": "Descrição",
+    "bodyPlaceholder": "Escreva a descrição, use @ para mencionar…"
+  },
+  "bulk": {
+    "partial": "{{ok}} atualizadas, {{failed}} com erro",
+    "done": "{{count}} tarefa(s) atualizada(s)",
+    "selected": "{{count}} selecionada(s)"
+  },
+  "table": {
+    "columns": "Colunas",
+    "quickCreate": "Nova tarefa… (Enter para criar)"
+  },
+  "board": {
+    "none": "Sem valor"
+  },
+  "calendar": {
+    "prev": "Anterior",
+    "next": "Próximo",
+    "today": "Hoje",
+    "month": "Mês",
+    "week": "Semana",
+    "noDate": "Sem data"
+  },
+  "timeline": {
+    "day": "Dia",
+    "week": "Semana",
+    "month": "Mês",
+    "undated": "Sem datas"
+  },
+  "viewTypes": {
+    "table": "Tabela",
+    "board": "Quadro",
+    "calendar": "Calendário",
+    "timeline": "Linha do tempo"
+  },
+  "views": {
+    "saved": "Visão salva",
+    "confirmDelete": "Excluir a visão \"{{name}}\"?",
+    "personal": "pessoal",
+    "update": "Salvar visão",
+    "saveAs": "Salvar como nova visão",
+    "count": "{{count}} tarefa(s)",
+    "name": "Nome da visão",
+    "shared": "Compartilhar com todos do espaço"
+  },
+  "editor": {
+    "bold": "Negrito",
+    "italic": "Itálico",
+    "strike": "Tachado",
+    "code": "Código",
+    "heading": "Título",
+    "paragraph": "Parágrafo",
+    "bulletList": "Lista",
+    "orderedList": "Lista numerada",
+    "checklist": "Lista de verificação",
+    "quote": "Citação",
+    "codeBlock": "Bloco de código",
+    "divider": "Divisor",
+    "link": "Link",
+    "linkPrompt": "Endereço do link (http, https ou mailto)",
+    "mention": "Mencionar"
+  },
+  "recurrence": {
+    "title": "Recorrência",
+    "none": "Não repete",
+    "daily": "Diária",
+    "weekly": "Semanal",
+    "monthly": "Mensal",
+    "every": "a cada",
+    "unit": {
+      "daily": "dia(s)",
+      "weekly": "semana(s)",
+      "monthly": "mês(es)"
+    },
+    "onDay": "no dia",
+    "onNth": "na",
+    "until": "Termina em",
+    "pos": {
+      "1": "1ª",
+      "2": "2ª",
+      "3": "3ª",
+      "4": "4ª",
+      "-1": "última"
+    }
+  },
+  "weekdays": {
+    "0": "Dom",
+    "1": "Seg",
+    "2": "Ter",
+    "3": "Qua",
+    "4": "Qui",
+    "5": "Sex",
+    "6": "Sáb"
+  },
+  "deps": {
+    "search": "Buscar tarefa por ID ou título…",
+    "blockedBy": "Bloqueada por",
+    "blocking": "Bloqueia"
+  },
+  "links": {
+    "title": "Vínculos",
+    "card": "Card do pipeline",
+    "searchContact": "Buscar contato…",
+    "enterId": "ID do registro",
+    "types": {
+      "Contact": "Contato",
+      "Conversation": "Conversa"
+    }
+  },
+  "attachments": {
+    "tooBig": "{{name}} excede o limite de 40 MB",
+    "attach": "Anexar",
+    "title": "Anexos"
+  },
+  "comments": {
+    "placeholder": "Escreva um comentário… (@ para mencionar)",
+    "send": "Comentar",
+    "confirmDelete": "Excluir este comentário?",
+    "reply": "Responder",
+    "edited": "editado",
+    "removed": "comentário removido",
+    "title": "Comentários e histórico"
+  },
+  "activity": {
+    "changed": "mudou {{field}} de {{from}} para {{to}}",
+    "assigneesAdded": "adicionou {{names}} como responsável",
+    "assigneesRemoved": "removeu {{names}} dos responsáveis",
+    "system": "Sistema",
+    "fields": {
+      "title": "o título",
+      "status_id": "o status",
+      "priority_id": "a prioridade",
+      "project_id": "o projeto",
+      "space_id": "o espaço",
+      "due_date": "a entrega",
+      "start_date": "o início",
+      "estimate_hours": "a estimativa",
+      "requester_id": "o solicitante",
+      "parent_task_id": "a tarefa-mãe",
+      "custom_fields": "os campos",
+      "recurrence": "a recorrência",
+      "pipeline_item_id": "o card"
+    },
+    "actions": {
+      "created": "criou a tarefa",
+      "attachment_added": "anexou arquivos",
+      "attachment_removed": "removeu o anexo {{file}}",
+      "dependency_added": "marcou como bloqueada por {{blocker}}",
+      "dependency_removed": "removeu um bloqueio",
+      "link_added": "vinculou {{label}}",
+      "link_removed": "removeu um vínculo",
+      "moved_space": "moveu para o espaço {{to}}",
+      "field_removed": "teve o campo {{field}} removido",
+      "field_option_removed": "teve uma opção do campo {{field}} removida"
+    }
+  },
+  "quick": {
+    "created": "Tarefa {{ref}} criada",
+    "open": "Abrir",
+    "titlePlaceholder": "Título da tarefa"
+  },
+  "search": {
+    "placeholder": "Buscar tarefas por ID (TECH-42), título ou texto…"
+  },
+  "templates": {
+    "template": "Modelo",
+    "blank": "em branco",
+    "newTask": "Novo modelo de tarefa",
+    "newProject": "Novo modelo de projeto",
+    "kind": {
+      "task": "tarefa",
+      "project": "projeto"
+    },
+    "confirmDelete": "Excluir este modelo?",
+    "empty": "Nenhum modelo",
+    "taskTitle": "Título sugerido",
+    "startIn": "início +dias",
+    "dueIn": "entrega +dias",
+    "name": "Nome do modelo",
+    "isDefault": "Padrão do espaço",
+    "description": "Descrição do modelo",
+    "projectName": "Nome sugerido do projeto",
+    "duration": "Duração (dias)",
+    "relativeHint": "Datas das tarefas são relativas ao início do projeto.",
+    "addTask": "Adicionar tarefa"
+  },
+  "health": {
+    "on_track": "No prazo",
+    "at_risk": "Em risco",
+    "late": "Atrasado",
+    "done": "Concluído",
+    "cancelled": "Cancelado"
+  },
+  "space": {
+    "notFound": "Espaço não encontrado",
+    "joined": "Você entrou no espaço",
+    "join": "Entrar",
+    "tabs": {
+      "tasks": "Tarefas",
+      "projects": "Projetos"
+    },
+    "new": "Novo espaço",
+    "icon": "Ícone",
+    "name": "Nome do espaço",
+    "prefixHint": "Prefixo do ID (2 a 6 letras, ex.: TECH)",
+    "private": "Privado (só membros)",
+    "openSpaces": "Espaços abertos para entrar"
+  },
+  "projects": {
+    "new": "Novo projeto",
+    "name": "Nome",
+    "empty": "Nenhum projeto",
+    "owner": "Dono",
+    "progress": "Progresso",
+    "health": "Saúde",
+    "overdue": "Atrasadas",
+    "daysLeft": "Dias até a entrega",
+    "confirmDelete": "Arquivar este projeto? (Sem tarefas ele é excluído.)",
+    "archive": "Arquivar",
+    "stats": "{{done}} de {{total}} concluídas",
+    "overdueCount": "{{count}} atrasada(s)",
+    "daysUntil": "{{count}} dia(s) até a entrega",
+    "briefing": "Briefing",
+    "briefingPlaceholder": "Objetivo, escopo e referências do projeto…",
+    "members": "Membros",
+    "listView": "Lista"
+  },
+  "dashboard": {
+    "title": "Painel da equipe",
+    "totals": {
+      "open": "abertas",
+      "overdue": "atrasadas",
+      "done_7d": "concluídas em 7 dias",
+      "done_30d": "concluídas em 30 dias"
+    },
+    "workload": "Carga por pessoa",
+    "unassigned": "Sem responsável",
+    "open": "abertas",
+    "overdue": "atrasadas",
+    "byStatus": "Por status",
+    "byPriority": "Abertas por prioridade",
+    "atRisk": "Projetos em risco ou atrasados",
+    "noRisk": "Nenhum projeto em risco"
+  },
+  "my": {
+    "title": "Minhas tarefas",
+    "empty": "Nada por aqui",
+    "tabs": {
+      "assigned": "Atribuídas a mim",
+      "created": "Criadas por mim",
+      "following": "Seguindo",
+      "done": "Concluídas recentemente"
+    },
+    "groups": {
+      "overdue": "Atrasadas",
+      "today": "Hoje",
+      "next_7_days": "Próximos 7 dias",
+      "later": "Depois",
+      "no_date": "Sem data",
+      "done": "Concluídas"
+    }
+  },
+  "settings": {
+    "title": "Configurações",
+    "confirmArchive": "Arquivar este espaço? (Sem tarefas ele é excluído.)",
+    "color": "Cor",
+    "description": "Descrição do espaço",
+    "archive": "Arquivar espaço",
+    "addMember": "Adicionar membro",
+    "confirmRemoveMember": "Remover este membro?",
+    "membersHint": "Em espaço aberto, todos os usuários da conta têm direitos de membro; convidados só veem as tarefas em que participam.",
+    "moveToPrompt": "{{count}} tarefa(s) usam este status. Digite o número do status de destino:\n{{options}}",
+    "default": "padrão",
+    "newStatus": "Novo status",
+    "addStatus": "Adicionar status",
+    "statusHint": "Arraste para reordenar. É preciso ao menos um status \"a fazer\" e um \"concluído\".",
+    "priorityMovePrompt": "Número da prioridade de destino para as tarefas (vazio = sem prioridade):\n{{options}}",
+    "weight": "peso",
+    "newPriority": "Nova prioridade",
+    "addPriority": "Adicionar prioridade",
+    "confirmRemoveOption": "Remover a opção? Ela some das tarefas que a usam.",
+    "addOption": "Nova opção + Enter",
+    "confirmDeleteField": "{{count}} registro(s) têm valor neste campo. Apagar o campo e os valores?",
+    "fieldTarget": {
+      "task": "Campos de tarefa",
+      "project": "Campos de projeto"
+    },
+    "newField": "Novo campo",
+    "addField": "Adicionar campo",
+    "adminOnly": "Só administradores do espaço podem alterar a configuração.",
+    "tabs": {
+      "general": "Geral",
+      "members": "Membros",
+      "statuses": "Status de tarefa",
+      "projectStatuses": "Status de projeto",
+      "priorities": "Prioridades",
+      "fields": "Campos",
+      "templates": "Modelos"
+    }
+  },
+  "roles": {
+    "admin": "Administrador",
+    "member": "Membro",
+    "guest": "Convidado"
+  },
+  "fieldTypes": {
+    "text": "Texto",
+    "number": "Número",
+    "date": "Data",
+    "select": "Seleção",
+    "multi_select": "Seleção múltipla",
+    "person": "Pessoa",
+    "url": "Endereço web",
+    "checkbox": "Caixa de seleção"
+  },
+  "taskTypes": {
+    "call": "Ligação",
+    "email": "E-mail",
+    "meeting": "Reunião",
+    "follow_up": "Retorno",
+    "note": "Nota",
+    "other": "Outro"
+  }
+}

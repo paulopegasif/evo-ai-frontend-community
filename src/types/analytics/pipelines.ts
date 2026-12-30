@@ -391,6 +391,14 @@ export interface PipelineTask {
   };
   subtasks?: PipelineTask[]; // Recursive
   pipeline_item?: Partial<PipelineItem>;
+
+  // Gestão de tarefas (API legada servida pelo modelo novo; campos opcionais)
+  space_id?: string;
+  reference?: string;
+  status_id?: string;
+  status_name?: string;
+  status_category?: 'todo' | 'in_progress' | 'done' | 'cancelled';
+  assignees?: Array<{ id: string; name: string; email: string; avatar_url?: string }>;
 }
 
 export interface CreateTaskData {
@@ -399,6 +407,8 @@ export interface CreateTaskData {
   task_type: PipelineTask['task_type'];
   due_date?: string;
   assigned_to_id?: string;
+  /** Vários responsáveis (substitui assigned_to_id quando enviado). */
+  assignee_ids?: string[];
   priority?: PipelineTask['priority'];
   parent_task_id?: string | null;
   position?: number;
@@ -410,6 +420,8 @@ export interface UpdateTaskData {
   task_type?: PipelineTask['task_type'];
   due_date?: string;
   assigned_to_id?: string;
+  /** Vários responsáveis (substitui assigned_to_id quando enviado). */
+  assignee_ids?: string[];
   priority?: PipelineTask['priority'];
   parent_task_id?: string | null;
   position?: number;

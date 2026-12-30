@@ -805,7 +805,8 @@
       "reopenTitle": "Riapri attività",
       "complete": "Completa",
       "reopen": "Riapri"
-    }
+    },
+    "openInSpace": "apri nello spazio"
   },
   "dialog": {
     "deletePipeline": {
